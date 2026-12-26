@@ -1,4 +1,4 @@
-module Processing
+module Sketchpad
 
 
   # Draws graphics into an offscreen buffer

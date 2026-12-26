@@ -1,9 +1,9 @@
-%w[xot rays reflex processing]
+%w[xot rays reflex sketchpad]
   .map  {|s| File.expand_path "../../#{s}/lib", __dir__}
   .each {|s| $:.unshift s if !$:.include?(s) && File.directory?(s)}
 
-require 'processing'
-using Processing
+require 'sketchpad'
+using Sketchpad
 
 
 PADDING = 50

@@ -10,7 +10,7 @@ require 'xot/util'
 require 'reflex'
 
 
-module Processing
+module Sketchpad
 
   # @private
   EVENT_NAMES__ = %i[
@@ -24,14 +24,14 @@ module Processing
 
   SUFFIX_PRIVATE = /__[!?]?$/
 
-  $processing_context__ = nil
+  $sketchpad_context__ = nil
 
-  # Returns current processing context.
+  # Returns current sketchpad context.
   #
-  # @return [Processing::Context] context
+  # @return [Sketchpad::Context] context
   #
   def self.context()
-    $processing_context__
+    $sketchpad_context__
   end
 
   # @private
@@ -92,19 +92,19 @@ module Processing
 end# Processing
 
 
-require 'processing/extension'
-require 'processing/app'
-require 'processing/window'
+require 'sketchpad/extension'
+require 'sketchpad/app'
+require 'sketchpad/window'
 
-require 'processing/vector'
-require 'processing/image'
-require 'processing/font'
-require 'processing/touch'
-require 'processing/shape'
-require 'processing/svg'
-require 'processing/shader'
-require 'processing/capture'
-require 'processing/graphics_context'
-require 'processing/graphics'
-require 'processing/events'
-require 'processing/context'
+require 'sketchpad/vector'
+require 'sketchpad/image'
+require 'sketchpad/font'
+require 'sketchpad/touch'
+require 'sketchpad/shape'
+require 'sketchpad/svg'
+require 'sketchpad/shader'
+require 'sketchpad/capture'
+require 'sketchpad/graphics_context'
+require 'sketchpad/graphics'
+require 'sketchpad/events'
+require 'sketchpad/context'

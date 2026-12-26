@@ -39,7 +39,7 @@ There is no native C/C++ extension in this gem; the heavy lifting is done by the
 
 Add this line to your Gemfile:
 ```ruby
-gem 'processing'
+gem 'sketchpad'
 ```
 
 Then install:
@@ -49,7 +49,7 @@ $ bundle install
 
 Or install it directly:
 ```bash
-$ gem install processing
+$ gem install sketchpad
 ```
 
 ## 📚 What's Provided
@@ -97,7 +97,7 @@ Methods ending in `__` (e.g. `init__`, `beginDraw__`, `@context__`) are framewor
 ### Hello, world
 
 ```ruby
-require 'processing'
+require 'sketchpad'
 using Processing
 
 draw do
@@ -112,7 +112,7 @@ Save as `hello.rb`, then `ruby hello.rb`. A 500 × 500 window opens automaticall
 ### `setup` and `draw`
 
 ```ruby
-require 'processing'
+require 'sketchpad'
 using Processing
 
 setup do
@@ -139,7 +139,7 @@ end
 ### Loading an image from a URL
 
 ```ruby
-require 'processing'
+require 'sketchpad'
 using Processing
 
 icon = loadImage 'https://xord.org/rubysketch/images/rubysketch128.png'
@@ -153,7 +153,7 @@ end
 ### Mouse and keyboard input
 
 ```ruby
-require 'processing'
+require 'sketchpad'
 using Processing
 
 setup { background 0 }
@@ -170,7 +170,7 @@ keyPressed   { puts "pressed: #{key.inspect} (#{keyCode})" }
 ### Snake_case aliases
 
 ```ruby
-require 'processing'
+require 'sketchpad'
 using Processing(snake_case: true)
 
 draw do
@@ -185,7 +185,7 @@ end
 ### Off-screen rendering with `createGraphics`
 
 ```ruby
-require 'processing'
+require 'sketchpad'
 using Processing
 
 g = nil

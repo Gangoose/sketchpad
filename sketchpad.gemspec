@@ -1,7 +1,6 @@
 # -*- mode: ruby -*-
 
-
-require_relative 'lib/processing/extension'
+require_relative 'lib/sketchpad/extension'
 
 
 Gem::Specification.new do |s|
@@ -9,7 +8,7 @@ Gem::Specification.new do |s|
     patterns.map {|pat| Dir.glob(pat).to_a}.flatten
   end
 
-  ext   = Processing::Extension
+  ext   = Sketchpad::Extension
   name  = ext.name true
   rdocs = glob.call(*%w[README])
 

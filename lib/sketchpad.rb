@@ -1,12 +1,12 @@
-require 'processing/all'
+require 'sketchpad/all'
 
 
-module Processing
-  WINDOW__              = Processing.setup__ Window, Context
+module Sketchpad
+  WINDOW__              = Sketchpad.setup__ Window, Context
   $processing_context__ = WINDOW__.context
 
   refine Object do
-    Processing.funcs__(Context).each do |func|
+    Sketchpad.funcs__(Context).each do |func|
       define_method func do |*args, **kwargs, &block|
         $processing_context__.__send__ func, *args, **kwargs, &block
       end
@@ -15,16 +15,16 @@ module Processing
 end# Processing
 
 
-def Processing(snake_case: false)
-  return Processing unless snake_case
+def Sketchpad(snake_case: false)
+  return Sketchpad unless snake_case
 
-  $processing_refinements_with_snake_case ||= Module.new do
-    Processing.alias_snake_case_methods__ Processing
+  $sketchpad_refinements_with_snake_case ||= Module.new do
+    Sketchpad.alias_snake_case_methods__ Sketchpad
 
     refine Object do
-      Processing.funcs__(Processing::Context).each do |func|
+      Sketchpad.funcs__(Sketchpad::Context).each do |func|
         define_method func do |*args, **kwargs, &block|
-          $processing_context__.__send__ func, *args, **kwargs, &block
+          $sketchpad_context__.__send__ func, *args, **kwargs, &block
         end
       end
     end
@@ -33,7 +33,7 @@ end
 
 
 begin
-  w = Processing::WINDOW__
+  w = Sketchpad::WINDOW__
 
   w.context.class.constants
     .reject {_1 =~ /__$/}
@@ -41,12 +41,12 @@ begin
 
   w.__send__ :begin_draw
   at_exit do
-    Processing.events__(w.context.class).each do |event|
+    Sketchpad.events__(w.context.class).each do |event|
       m = begin method event; rescue NameError; nil end
       w.context.__send__(event) {__send__ event} if m
     end
 
     w.__send__ :end_draw
-    Processing::App.new {w.show}.start if w.context.hasUserBlocks__ && !$!
+    Sketchpad::App.new {w.show}.start if w.context.hasUserBlocks__ && !$!
   end
 end

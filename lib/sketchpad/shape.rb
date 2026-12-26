@@ -1,4 +1,4 @@
-module Processing
+module Sketchpad
 
 
   # Shape object.
@@ -10,7 +10,7 @@ module Processing
     # @private
     def initialize(polygon = nil, children = nil, context: nil)
       @polygon, @children = polygon, children
-      @context            = context || Processing.context
+      @context            = context || Sketchpad.context
       @visible            = true
       @fill = @stroke = @strokeWeight = @strokeCap = @strokeJoin = @matrix = nil
       @type = @points = @curvePoints = @colors = @texcoords = @close = nil

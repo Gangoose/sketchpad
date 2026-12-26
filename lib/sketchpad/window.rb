@@ -1,4 +1,4 @@
-module Processing
+module Sketchpad
 
 
   # @private
@@ -7,7 +7,7 @@ module Processing
     include Xot::Inspectable
 
     def initialize(width = 500, height = 500, *args, context_class: Context, **kwargs)
-      Processing.instance_variable_set :@window, self
+      Sketchpad.instance_variable_set :@window, self
 
       @events       = []
       @active       = false
@@ -218,7 +218,7 @@ module Processing
     end
 
     def call_block(block, event, *args)
-      $processing_context__ = @context
+      $sketchpad_context__ = @context
       @events.push event
       block.call event, *args if block && !@error
     rescue Exception => e

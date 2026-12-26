@@ -1,4 +1,4 @@
-module Processing
+module Sketchpad
 
 
   # Font object.
@@ -39,7 +39,7 @@ module Processing
     # @return [String] inspected text
     #
     def inspect()
-      "#<Processing::Font: name:'#{@font.name}' size:#{@font.size}>"
+      "#<Sketchpad::Font: name:'#{@font.name}' size:#{@font.size}>"
     end
 
     # Returns available font names
@@ -109,7 +109,7 @@ module Processing
     # @return [String] inspected text
     #
     def inspect()
-      "#<Processing::TextBounds: x:#{x} y:#{y} w:#{w} h:#{h}>"
+      "#<Sketchpad::TextBounds: x:#{x} y:#{y} w:#{w} h:#{h}>"
     end
 
   end# TextBounds

@@ -1,4 +1,4 @@
-module Processing
+module Sketchpad
 
 
   # Touch object.
@@ -31,7 +31,7 @@ module Processing
     # @return [String] inspected text
     #
     def inspect()
-      "#<Processing::Touch: id:#{id} x:#{x} y:#{y}>"
+      "#<Sketchpad::Touch: id:#{id} x:#{x} y:#{y}>"
     end
 
   end# Touch

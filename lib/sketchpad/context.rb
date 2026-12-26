@@ -1,21 +1,21 @@
-module Processing
+module Sketchpad
 
 
-  # Processing context
+  # Sketchpad context
   #
   class Context
 
     include Xot::Inspectable
     include GraphicsContext
 
-    Capture    = Processing::Capture
-    Font       = Processing::Font
-    Graphics   = Processing::Graphics
-    Image      = Processing::Image
-    Shader     = Processing::Shader
-    TextBounds = Processing::TextBounds
-    Touch      = Processing::Touch
-    Vector     = Processing::Vector
+    Capture    = Sketchpad::Capture
+    Font       = Sketchpad::Font
+    Graphics   = Sketchpad::Graphics
+    Image      = Sketchpad::Image
+    Shader     = Sketchpad::Shader
+    TextBounds = Sketchpad::TextBounds
+    Touch      = Sketchpad::Touch
+    Vector     = Sketchpad::Vector
 
     # Portrait for windowOrientation
     #

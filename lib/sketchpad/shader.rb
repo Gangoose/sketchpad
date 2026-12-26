@@ -1,4 +1,4 @@
-module Processing
+module Sketchpad
 
 
   # Shader object.

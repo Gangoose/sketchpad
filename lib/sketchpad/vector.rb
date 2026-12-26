@@ -1,4 +1,4 @@
-module Processing
+module Sketchpad
 
 
   # Vector class.
@@ -35,7 +35,7 @@ module Processing
         when Array       then Rays::Point.new x[0] || 0, x[1] || 0, x[2] || 0
         else                  Rays::Point.new x    || 0, y    || 0, z    || 0
         end
-      @context = context || Processing.context
+      @context = context || Sketchpad.context
     end
 
     # Initializer for dup or clone
