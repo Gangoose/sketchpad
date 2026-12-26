@@ -24,7 +24,7 @@ module Sketchpad
       @UI.box_set_padded(@box, 1)
       @UI.box_append(@box, @area, 1)
 
-      @main_window = @UI.new_window('Basic Area', 400, 400, 1)
+      @main_window = @UI.new_window('Basic Area', width, height, 1)
       @UI.window_set_margined(@main_window, 1)
       @UI.window_set_child(@main_window, @box)
 

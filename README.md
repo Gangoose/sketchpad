@@ -1,5 +1,7 @@
 ## Derived from [xord/processing](https://github.com/xord/processing). This project is currently in heavy development, check back later.
 
+# (UNCHANGED README BELOW)
+
 # Processing for CRuby - A Processing-compatible creative coding framework
 
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/xord/processing)
