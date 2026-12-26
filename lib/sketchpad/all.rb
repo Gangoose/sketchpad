@@ -8,6 +8,7 @@ require 'rexml'
 require 'xot/inspectable'
 require 'xot/util'
 require 'reflex'
+require 'libui'
 
 
 module Sketchpad

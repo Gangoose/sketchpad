@@ -1,33 +1,43 @@
 module Sketchpad
 
-
   # @private
-  class Window < Reflex::Window
+  class Window# < Reflex::Window
 
-    include Xot::Inspectable
+    @UI = LibUI
+    @UI.init
 
-    def initialize(width = 500, height = 500, *args, context_class: Context, **kwargs)
-      Sketchpad.instance_variable_set :@window, self
+    def initialize(width = 300, height = 300, *args, context_class: Context, **kwargs)
+      @UI = LibUI
+      @UI.init
 
-      @events       = []
-      @active       = false
-      @error        = nil
-      @auto_resize  = true
-      @canvas       = Canvas.new self, width, height
-      @canvas_view  =              add   CanvasView.new name: :canvas
-      @overlay_view = @canvas_view.add Reflex::View.new name: :overlay
+      @brush = @UI::Brush.new(color: [0.4, 0.4, 0.8, 1.0])
 
-      # On WASM, auto-GC may yield mid-draw via Asyncify and cause partial
-      # frames to be presented. Disable auto-GC and run GC.start manually
-      # at a safe point (on_canvas_update) to avoid this.
-      GC.disable if Xot.wasm?
+      @handler = @UI::AreaHandler.new(draw: ->(event) do
+        @UI::Path.open do |path|
+          path.add_rounded_rectangle(0, 0, event.area_width, event.area_height, 20).end_path
+          event.context.fill(path, @brush)
+        end
+      end)
+      @area = @UI.new_area(@handler)
 
-      super(*args, size: [width, height], **kwargs) {on_setup}
+      @box = @UI.new_vertical_box
+      @UI.box_set_padded(@box, 1)
+      @UI.box_append(@box, @area, 1)
 
-      self.center = screen.center
-      @canvas_view.focus
+      @main_window = @UI.new_window('Basic Area', 400, 400, 1)
+      @UI.window_set_margined(@main_window, 1)
+      @UI.window_set_child(@main_window, @box)
 
-      @context = context_class.new self
+      @UI.window_on_closing(@main_window) do
+        @UI.quit
+        1
+      end
+      @UI.control_show(@main_window)
+
+      @UI.main
+      @UI.uninit
+
+
     end
 
     attr_accessor :setup, :update, :draw, :move, :resize, :motion,

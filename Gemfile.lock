@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    sketchpad (1.5.0)
+    sketchpad (0.1.0)
       rays (~> 0.5.0)
       reflexion (~> 0.7.0)
       rexml
@@ -80,7 +80,7 @@ CHECKSUMS
   reflexion (0.7.0) sha256=0feecbee70a014f1a6a1925fa1855baa6cfc63b8f9db74fc6af71cada89015ca
   rexml (3.4.4) sha256=19e0a2c3425dfbf2d4fc1189747bdb2f849b6c5e74180401b15734bc97b5d142
   rucy (0.5.0) sha256=8240718e533c7b9cf0575203458089321089566bb53acde373272e94c6679812
-  sketchpad (1.5.0)
+  sketchpad (0.1.0)
   test-unit (3.7.8) sha256=689d1ca53f4d46f678b4e5d68d8e4294f87fc5e8b9238cc4de7c5727e8d65943
   websocket-driver (0.8.2) sha256=97c556b019bf3410b4961002ac501621e9322d3f8a7bc02161a09301cc4c4146
   websocket-extensions (0.1.5) sha256=1c6ba63092cda343eb53fc657110c71c754c56484aad42578495227d717a8241
